@@ -1,0 +1,142 @@
+{
+  "name": "n8n-MCP Github Demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -192,
+        160
+      ],
+      "id": "1df03328-4e5e-4c52-b0c6-9d7662195fb2",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -496,
+        -144
+      ],
+      "id": "a19d0f1e-a214-489d-bea4-11069030fb62",
+      "name": "MCP Chat",
+      "webhookId": "900c3dcf-7193-4b7d-b024-e901072db4de"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -272,
+        -144
+      ],
+      "id": "aecd0c10-9aba-46b3-a40d-9ecc46a8d3f7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/mcp-registry.gitHub",
+      "typeVersion": 1.1,
+      "position": [
+        64,
+        80
+      ],
+      "id": "915244c2-6986-42e3-b94b-ef611f8b91fc",
+      "name": "GitHub MCP",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "ob1oTFqrfUzBxnlQ",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1.1,
+      "position": [
+        -400,
+        64
+      ],
+      "id": "4692e957-3ce9-41ca-a5b9-a52e97ee93eb",
+      "name": "DeepSeek Chat Model",
+      "credentials": {
+        "deepSeekApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Chat": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fba5f6d8-ef54-4b6c-941f-b3e366476862",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0f9337492051bdff649b5b3dadb5b98a32369fd49f90cefdf382d5b95b6eb9a5"
+  },
+  "nodeGroups": [],
+  "id": "62Q1hBmFwKw5zB2O",
+  "tags": []
+}
